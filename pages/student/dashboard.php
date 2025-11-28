@@ -18,8 +18,9 @@ require_once __DIR__ . '/../../includes/header.php';
 <div class="dashboard-header">
     <h1>📚 Tableau de bord - Étudiant</h1>
     <p>Bienvenue, <strong><?= htmlspecialchars($user['username']) ?></strong>.</p>
-    <div style="margin-top: 1rem;">
+    <div style="margin-top: 1rem; display: flex; gap: 1rem;">
         <a class="btn btn-secondary" href="my_attendance.php">Mes présences</a>
+        <a class="btn btn-secondary" href="justifications.php">Justifications</a>
     </div>
 </div>
 

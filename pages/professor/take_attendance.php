@@ -14,8 +14,11 @@ $selected_session = $_GET['session'] ?? '';
 
 // Handle form submission for marking attendance
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'save_attendance') {
-    if (!empty($selected_session)) {
-        $session_id = (int)$selected_session;
+    // Get session ID from POST form data
+    $session_id_post = (int)($_POST['session'] ?? 0);
+    
+    if ($session_id_post > 0) {
+        $session_id = $session_id_post;
         
         // Verify session belongs to this professor's course
         $verify = $conn->prepare('SELECT s.id FROM sessions s JOIN courses c ON s.course_id = c.id WHERE s.id = :sid AND c.professor_id = :pid');
@@ -26,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             $attendance_data = $_POST['attendance'] ?? [];
             $participation_data = $_POST['participation'] ?? [];
             
+            $saved_count = 0;
             foreach ($attendance_data as $student_id => $presence) {
                 $student_id = (int)$student_id;
                 $presence = (int)$presence;
@@ -54,10 +58,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                         ':participation' => $participation
                     ]);
                 }
+                $saved_count++;
             }
             
-            $message = 'Présences enregistrées avec succès!';
+            $message = "Présences enregistrées avec succès! ($saved_count étudiant(s))";
             $message_type = 'success';
+            // Keep the session selected after save
+            $selected_session = $session_id;
         } else {
             $message = 'Accès refusé à cette session.';
             $message_type = 'error';

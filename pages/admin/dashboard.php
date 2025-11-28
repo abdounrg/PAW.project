@@ -134,6 +134,7 @@ include '../../includes/header.php';
         <a href="manage_students.php" class="btn btn-primary">🎓 Gérer les étudiants</a>
         <a href="manage_courses.php" class="btn btn-primary">📚 Gérer les cours</a>
         <a href="reports.php" class="btn btn-secondary">📊 Rapports</a>
+        <a href="review_justifications.php" class="btn btn-secondary">📄 Justifications</a>
     </div>
 </div>
 
